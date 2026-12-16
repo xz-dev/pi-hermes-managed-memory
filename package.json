@@ -4,7 +4,7 @@
 	"private": true,
 	"type": "module",
 	"description": "Scoped persistent memory, native session recall, and bounded review accounting for Pi",
-	"license": "MIT",
+	"license": "AGPL-3.0-only",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/xz-dev/pi-hermes-managed-memory.git"

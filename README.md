@@ -103,3 +103,7 @@ approve/forget/rollback 要求公开 UI 明确确认，确认后重新检查版�
 禁用/不加载不会删除 Markdown、backups、journal、账本或原生 sessions；这些仍可由用户显式读取。没有外部 memory backend，没有迁移旧私人数据。Fake provider 只证明宿主流程、权限与费用机制；真实模型提炼质量和效用任务1.4仍需独立费用授权及用户认可的脱敏样本。
 
 实现/测试范围与历史门禁见 [traceability](docs/traceability.md)、[共享费用契约](docs/review-contract.md) 和 [7.2 已接受费用/TUI 证据](PLAN/review-cost-ui-evidence.md)。
+
+## 许可证
+
+以 [AGPL-3.0-only](LICENSE) 许可。53b647f 之前贡献的代码曾以 MIT License 发布（见 [LICENSE-MIT](LICENSE-MIT)）；这些声明予以保留。
