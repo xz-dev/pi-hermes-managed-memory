@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 import { join } from "node:path";
-import { fauxAssistantMessage, fauxToolCall, Type, type AssistantMessage } from "@earendil-works/pi-ai";
+import { fauxAssistantMessage, fauxToolCall, type AssistantMessage } from "@earendil-works/pi-ai";
+import { Type } from "typebox";
 import { getAgentDir } from "@earendil-works/pi-coding-agent";
 import { createMemoryExtension, type MemoryOptions } from "../src/index.ts";
 import { ReviewLedger } from "../src/review-ledger.ts";

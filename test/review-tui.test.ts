@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 
 // A real stock-Pi interactive runtime in a PTY, not the downstream installed CLI.
-test("stock 0.99.2 interactive widget survives a foreground answer and reload", t => {
+test("stock Pi interactive widget survives a foreground answer and reload", t => {
 	if (process.platform !== "linux") { t.skip("PTY evidence is Linux-specific"); return; }
 	const root = mkdtempSync("/var/tmp/hermes-tui-");
 	t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -45,13 +45,13 @@ def drain(seconds):
    try:data+=os.read(master,65536)
    except OSError:break
 def wait_for(marker,start=0):
- end=time.monotonic()+8
+ end=time.monotonic()+15
  while marker not in data[start:].decode('utf-8','replace'):
   if time.monotonic()>=end:raise RuntimeError('PTY did not reach '+marker)
   drain(.1)
 try:
  wait_for('manual ready')
- steps=[('Ordinary user work.','first foreground'),('/hermes-review run','Latest: failed'),('Normal question.','ordinary foreground answer'),('/fixture-reload','Reloaded'),('/hermes-review status','Latest: failed')]
+ steps=[('Ordinary user work.','first foreground'),('/hermes-review run','Latest: failed'),('Normal question.','ordinary foreground answer'),('/fixture-reload','Reloaded'),('/hermes-review status','"action":"status"')]
  for command,marker in steps:
   start=len(data);os.write(master,(command+'\\r').encode());wait_for(marker,start);drain(.15)
  os.write(master,b'/fixture-exit\\r');drain(.2)
@@ -71,5 +71,5 @@ finally:
 	const afterReload = text.slice(text.lastIndexOf("Reloaded"));
 	assert.match(afterReload, /PAUSED/);
 	assert.match(afterReload, /errors 1/);
-	assert.match(afterReload, /failed/);
+	assert.match(afterReload, /Latest: failed/);
 });

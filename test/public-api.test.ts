@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
-	fauxAssistantMessage, fauxToolCall, getCurrentSystemPrompt, getCurrentTools, Type,
+	fauxAssistantMessage, fauxToolCall, getCurrentSystemPrompt, getCurrentTools,
 	type AssistantMessage,
 } from "@earendil-works/pi-ai";
+import { Type } from "typebox";
 import { convertToLlm, type ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { sdkFixture } from "./sdk-fixture.ts";
 

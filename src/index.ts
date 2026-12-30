@@ -1,6 +1,6 @@
 import { dirname, join } from "node:path";
 import { readdirSync } from "node:fs";
-import { Type } from "@earendil-works/pi-ai";
+import { Type } from "typebox";
 import { convertToLlm, type ExtensionAPI, type ExtensionContext, getAgentDir } from "@earendil-works/pi-coding-agent";
 import type { AgentMessage } from "@earendil-works/pi-agent-core";
 import { hash, readText } from "./local-state.ts";

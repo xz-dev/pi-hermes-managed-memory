@@ -51,6 +51,7 @@ export async function sdkFixture(t: TestContext, options: {
 		retry: { enabled: false, provider: { maxRetries: 0 } },
 		compaction: { enabled: false }, cacheWarming: "off", ...options.settings,
 	}, { projectTrusted: false });
+	mkdirSync(join(agentDir, "sessions"));
 	const sessionManager = SessionManager.create(cwd, join(agentDir, "sessions"));
 	const loader = new DefaultResourceLoader({
 		cwd, agentDir, settingsManager,
